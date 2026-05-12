@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#8392a9",
+                      "surface-container-high": "#2a2a2c",
+                      "tertiary-fixed": "#d5e3fd",
+                      "tertiary-fixed-dim": "#b9c7e0",
+                      "error": "#ffb4ab",
+                      "primary": "#ddb7ff",
+                      "on-primary": "#490080",
+                      "surface-tint": "#ddb7ff",
+                      "on-surface-variant": "#cfc2d6",
+                      "surface": "#131315",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "on-primary-fixed-variant": "#6900b3",
+                      "on-tertiary": "#233144",
+                      "primary-fixed-dim": "#ddb7ff",
+                      "inverse-primary": "#842bd2",
+                      "on-tertiary-container": "#1c2a3d",
+                      "on-surface": "#e5e1e4",
+                      "on-primary-fixed": "#2c0051",
+                      "on-tertiary-fixed-variant": "#3a485c",
+                      "secondary": "#c8c6c5",
+                      "tertiary": "#b9c7e0",
+                      "surface-container": "#201f22",
+                      "surface-container-highest": "#353437",
+                      "outline": "#988d9f",
+                      "surface-dim": "#131315",
+                      "error-container": "#93000a",
+                      "on-error-container": "#ffdad6",
+                      "background": "#131315",
+                      "on-secondary-container": "#b7b5b4",
+                      "secondary-container": "#474746",
+                      "outline-variant": "#4d4354",
+                      "on-error": "#690005",
+                      "primary-container": "#b76dff",
+                      "on-tertiary-fixed": "#0d1c2f",
+                      "surface-container-lowest": "#0e0e10",
+                      "surface-bright": "#39393b",
+                      "surface-variant": "#353437",
+                      "on-secondary-fixed-variant": "#474746",
+                      "on-background": "#e5e1e4",
+                      "surface-container-low": "#1c1b1d",
+                      "secondary-fixed": "#e5e2e1",
+                      "inverse-surface": "#e5e1e4",
+                      "on-secondary-fixed": "#1b1b1c",
+                      "inverse-on-surface": "#313032",
+                      "primary-fixed": "#f0dbff",
+                      "on-secondary": "#303030",
+                      "on-primary-container": "#400071"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1.5rem",
+                      "stack-lg": "2rem",
+                      "container-max": "1440px",
+                      "stack-sm": "0.5rem",
+                      "margin-mobile": "1rem",
+                      "stack-md": "1rem"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "headline-md": ["Manrope"],
+                      "label-mono": ["Geist"],
+                      "body-base": ["Inter"],
+                      "title-sm": ["Manrope"],
+                      "display-lg": ["Manrope"]
+              },
+              "fontSize": {
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-mono": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "body-base": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "title-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter py-2 h-16 border-b border-outline-variant bg-surface-container/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-title-sm font-headline-md font-bold text-primary dark:text-primary">HR Core</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-primary border-b-2 border-primary font-bold pb-1 text-label-mono font-label-mono" href="#">Employees</a>
+<a class="text-on-surface-variant font-body-base hover:text-on-surface hover:bg-white/5 transition-colors duration-200 text-label-mono font-label-mono" href="#">Attendance</a>
+<a class="text-on-surface-variant font-body-base hover:text-on-surface hover:bg-white/5 transition-colors duration-200 text-label-mono font-label-mono" href="#">Time Off</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex bg-surface-container-high rounded-full px-4 py-1.5 items-center gap-2 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48 p-0" placeholder="Search employees..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-white/5 rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-white/5 rounded-full transition-all">help</button>
+<img alt="Administrator Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional male administrator profile photo with a confident smile, wearing a sharp charcoal suit and white shirt. The lighting is crisp and modern, set against a blurred high-end corporate office background featuring neutral tones and subtle glass partitions. The overall aesthetic is clean, authoritative, and perfectly integrated into a dark-themed UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1OFdig5iWChEM8jVln3FQ4-ubFiYoUQRJWDow4z4dxoruMmU40Uda8f1xj5gXZnfiu-ELPkDBBt05r3-8UXC0AILcgCAkrrBPvP0eTrnjt99gLFaSHCglShir37j2WhavytD6PPPbIXKF7ZtEq8YvwC_yKremgiq8-qAyEDqQ7Yfqshwmp9huIKYk02ek3MeWMWo-R_TkkG-zaD6qVqyf8DUwVPYl5mfsQSYXYEh2-KeT3JQCVWWJpXSN0w4qoMImRg259qxhxw"/>
+</div>
+</header>
+<!-- Side Action Tray -->
+<aside class="fixed right-0 top-1/4 w-16 hover:w-48 transition-all duration-300 z-40 overflow-hidden bg-surface-container-low border-l border-y border-outline-variant shadow-lg rounded-l-xl flex flex-col items-center py-6 gap-6">
+<div class="flex flex-col items-center gap-1 px-4 text-center">
+<span class="material-symbols-outlined text-primary text-[32px]">analytics</span>
+<span class="text-label-mono font-label-mono text-on-surface text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">System Tray</span>
+</div>
+<nav class="flex flex-col w-full gap-2 px-2">
+<button class="flex items-center gap-4 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all group">
+<span class="material-symbols-outlined">login</span>
+<span class="text-label-mono font-label-mono whitespace-nowrap">Check In</span>
+</button>
+<button class="flex items-center gap-4 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-mono font-label-mono whitespace-nowrap">Check Out</span>
+</button>
+<button class="flex items-center gap-4 p-3 bg-primary-container text-on-primary-container rounded-lg transition-all">
+<span class="material-symbols-outlined">schedule</span>
+<span class="text-label-mono font-label-mono whitespace-nowrap">Shift Info</span>
+</button>
+</nav>
+<button class="mt-4 mx-2 px-4 py-2 bg-primary text-on-primary font-label-mono text-[10px] rounded-lg font-bold whitespace-nowrap overflow-hidden">Mark Attendance</button>
+</aside>
+<main class="pt-24 pb-12 px- gutter max-w-container-max mx-auto">
+<!-- Header Section -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden mb-8">
+<div class="h-32 bg-gradient-to-r from-primary/20 via-surface-container to-surface-container-highest relative"></div>
+<div class="px-gutter pb-8 -mt-16 flex flex-col lg:flex-row gap-8 items-end lg:items-start">
+<div class="relative group">
+<img alt="Employee Profile" class="w-40 h-40 rounded-xl border-4 border-surface-container-low object-cover shadow-xl" data-alt="Detailed close-up portrait of a professional female employee with a warm, approachable expression. She is wearing a modern professional dark blazer. The lighting is soft and cinematic, with a clean bokeh background. The image has a premium, high-resolution digital photography feel that matches a sophisticated dark mode corporate interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp7crUvqSsEX0U9ypArmbkYhQhwXozBkKjj9lh_bIPqk-WHUjb5kjBJDPDx3In--Imr9l8vinZMrvxd37t6kXlyWP5bbO3360FvQkbLE5rwbL8MIHA1YkOuY3w7MCOKmXPFi4Q2plb0JdaF-LdVzh1x44WiwhlviVbJES1eIP7gZVsJP37WveqspFvEMPI1ke-cho-p5B1aB-0cberJFlG00_8sDhYc_EVN908GHm_UtfCZDyaVVYFOOJZDkLNHK90F83gmFuxJA"/>
+<button class="absolute bottom-2 right-2 p-2 bg-surface-container-highest border border-outline-variant rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="flex-1 flex flex-col gap-4 mt-16 lg:mt-20">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-md text-display-lg text-on-surface">Elena Rodriguez</h1>
+<p class="font-label-mono text-primary text-label-mono">Senior UI Designer • Product Design Team</p>
+</div>
+<div class="flex gap-2">
+<button class="px-6 py-2 bg-primary text-on-primary rounded-lg font-label-mono font-bold text-label-mono flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">mail</span> Message
+                            </button>
+<button class="px-4 py-2 border border-outline-variant text-on-surface rounded-lg hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-4 border-t border-outline-variant/30">
+<div class="flex flex-col gap-1">
+<span class="font-label-mono text-on-surface-variant text-[10px] uppercase tracking-wider">Login ID</span>
+<span class="font-body-base text-on-surface">erodriguez_99</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-mono text-on-surface-variant text-[10px] uppercase tracking-wider">Email</span>
+<span class="font-body-base text-on-surface">elena.r@hrcore.com</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-mono text-on-surface-variant text-[10px] uppercase tracking-wider">Mobile</span>
+<span class="font-body-base text-on-surface">+1 (555) 012-3456</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Info Table -->
+<div class="grid grid-cols-2 md:grid-cols-4 border-t border-outline-variant bg-surface-container/50">
+<div class="p-6 border-r border-outline-variant flex flex-col gap-1">
+<span class="font-label-mono text-on-surface-variant text-[10px] uppercase">Company</span>
+<span class="font-title-sm text-on-surface">Global Tech Corp</span>
+</div>
+<div class="p-6 border-r border-outline-variant flex flex-col gap-1">
+<span class="font-label-mono text-on-surface-variant text-[10px] uppercase">Department</span>
+<span class="font-title-sm text-on-surface">Product &amp; Design</span>
+</div>
+<div class="p-6 border-r border-outline-variant flex flex-col gap-1">
+<span class="font-label-mono text-on-surface-variant text-[10px] uppercase">Manager</span>
+<span class="font-title-sm text-on-surface">Marcus Chen</span>
+</div>
+<div class="p-6 flex flex-col gap-1">
+<span class="font-label-mono text-on-surface-variant text-[10px] uppercase">Location</span>
+<span class="font-title-sm text-on-surface">San Francisco, CA</span>
+</div>
+</div>
+</section>
+<!-- Main Content Tabs -->
+<div class="flex flex-col gap-8 lg:flex-row">
+<div class="flex-1 flex flex-col gap-8">
+<!-- Tabs Navigation -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-1 flex overflow-x-auto scrollbar-hide">
+<button class="flex-1 px-6 py-3 font-label-mono text-label-mono text-on-surface-variant hover:text-on-surface whitespace-nowrap rounded-lg">Resume</button>
+<button class="flex-1 px-6 py-3 font-label-mono text-label-mono text-on-surface-variant hover:text-on-surface whitespace-nowrap rounded-lg">Private Info</button>
+<button class="flex-1 px-6 py-3 font-label-mono text-label-mono bg-primary/10 text-primary border border-primary/20 whitespace-nowrap rounded-lg">Salary Info</button>
+<button class="flex-1 px-6 py-3 font-label-mono text-label-mono text-on-surface-variant hover:text-on-surface whitespace-nowrap rounded-lg">Security</button>
+</div>
+<!-- Salary Info Content -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+<h3 class="font-headline-md text-title-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">payments</span> Wage Overview
+                        </h3>
+<div class="flex justify-between items-center p-4 bg-surface-container-high rounded-lg">
+<span class="font-label-mono text-on-surface-variant">Monthly Wage</span>
+<span class="font-headline-md text-on-surface text-headline-md">$5,000.00</span>
+</div>
+<div class="flex justify-between items-center p-4 bg-primary/5 border border-primary/20 rounded-lg">
+<span class="font-label-mono text-primary">Yearly Wage</span>
+<span class="font-headline-md text-primary text-headline-md">$60,000.00</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+<h3 class="font-headline-md text-title-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">work_history</span> Work Schedule
+                        </h3>
+<div class="grid grid-cols-2 gap-4 h-full">
+<div class="p-4 bg-surface-container-high rounded-lg flex flex-col justify-center items-center gap-1">
+<span class="text-display-lg text-on-surface">5</span>
+<span class="font-label-mono text-on-surface-variant text-[10px] uppercase">Working Days / Week</span>
+</div>
+<div class="p-4 bg-surface-container-high rounded-lg flex flex-col justify-center items-center gap-1">
+<span class="text-display-lg text-on-surface">60</span>
+<span class="font-label-mono text-on-surface-variant text-[10px] uppercase">Break Time (Min)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Salary Components Table -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-title-sm">Salary Components</h3>
+<span class="bg-primary/20 text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tighter">Current Plan</span>
+</div>
+<table class="w-full text-left">
+<thead class="bg-surface-container-high font-label-mono text-[10px] text-on-surface-variant uppercase tracking-widest">
+<tr>
+<th class="px-6 py-4">Component</th>
+<th class="px-6 py-4">Monthly Value</th>
+<th class="px-6 py-4">Percentage / Notes</th><th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-sm">
+<tr class="border-b border-outline-variant/30 hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-semibold text-on-surface">Basic Salary</td>
+<td class="px-6 py-4 text-on-surface"><div class="flex items-center gap-2"><span class="text-on-surface-variant">$</span><input class="bg-surface-container-high border border-outline-variant rounded px-2 py-1 w-24 text-on-surface focus:ring-1 focus:ring-primary outline-none" type="text" value="2,500.00"/></div></td>
+<td class="px-6 py-4 text-on-surface-variant">50% of Total</td>
+<td class="px-6 py-4 text-right"><button class="material-symbols-outlined text-on-surface-variant hover:text-primary text-[18px] transition-colors">edit</button></td></tr>
+<tr class="border-b border-outline-variant/30 hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-semibold text-on-surface">HRA</td>
+<td class="px-6 py-4 text-on-surface"><div class="flex items-center gap-2"><span class="text-on-surface-variant">$</span><input class="bg-surface-container-high border border-outline-variant rounded px-2 py-1 w-24 text-on-surface focus:ring-1 focus:ring-primary outline-none" type="text" value="1,250.00"/></div></td>
+<td class="px-6 py-4 text-on-surface-variant">50% of Basic</td>
+<td class="px-6 py-4 text-right"><button class="material-symbols-outlined text-on-surface-variant hover:text-primary text-[18px] transition-colors">edit</button></td></tr>
+<tr class="border-b border-outline-variant/30 hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-semibold text-on-surface">Standard Allowance</td>
+<td class="px-6 py-4 text-on-surface"><div class="flex items-center gap-2"><span class="text-on-surface-variant">$</span><input class="bg-surface-container-high border border-outline-variant rounded px-2 py-1 w-24 text-on-surface focus:ring-1 focus:ring-primary outline-none" type="text" value="400.00"/></div></td>
+<td class="px-6 py-4 text-on-surface-variant">Fixed</td>
+<td class="px-6 py-4 text-right"><button class="material-symbols-outlined text-on-surface-variant hover:text-primary text-[18px] transition-colors">edit</button></td></tr>
+<tr class="border-b border-outline-variant/30 hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-semibold text-on-surface">Performance Bonus</td>
+<td class="px-6 py-4 text-on-surface"><div class="flex items-center gap-2"><span class="text-on-surface-variant">$</span><input class="bg-surface-container-high border border-outline-variant rounded px-2 py-1 w-24 text-on-surface focus:ring-1 focus:ring-primary outline-none" type="text" value="300.00"/></div></td>
+<td class="px-6 py-4 text-on-surface-variant">Monthly Avg</td>
+<td class="px-6 py-4 text-right"><button class="material-symbols-outlined text-on-surface-variant hover:text-primary text-[18px] transition-colors">edit</button></td></tr>
+<tr class="border-b border-outline-variant/30 hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-semibold text-on-surface">LTA</td>
+<td class="px-6 py-4 text-on-surface"><div class="flex items-center gap-2"><span class="text-on-surface-variant">$</span><input class="bg-surface-container-high border border-outline-variant rounded px-2 py-1 w-24 text-on-surface focus:ring-1 focus:ring-primary outline-none" type="text" value="250.00"/></div></td>
+<td class="px-6 py-4 text-on-surface-variant">Annual claim</td>
+<td class="px-6 py-4 text-right"><button class="material-symbols-outlined text-on-surface-variant hover:text-primary text-[18px] transition-colors">edit</button></td></tr>
+<tr class="bg-surface-container/30">
+<td class="px-6 py-4 font-semibold text-primary">Fixed Allowance</td>
+<td class="px-6 py-4 text-primary font-bold"><div class="flex items-center gap-2"><span class="text-primary">$</span><input class="bg-surface-container-high/50 border border-primary/30 rounded px-2 py-1 w-24 text-primary font-bold focus:ring-1 focus:ring-primary outline-none" type="text" value="300.00"/></div></td>
+<td class="px-6 py-4 text-primary text-[11px]">Balancing Figure</td>
+<td class="px-6 py-4 text-right"><button class="material-symbols-outlined text-on-surface-variant hover:text-primary text-[18px] transition-colors">edit</button></td></tr>
+</tbody>
+</table>
+</div>
+<!-- Deductions Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6">
+<h4 class="font-label-mono text-on-surface-variant text-[10px] uppercase tracking-widest mb-4">PF Contribution</h4>
+<div class="space-y-3">
+<div class="flex justify-between">
+<span class="text-body-sm text-on-surface-variant">Employee (12%)</span>
+<span class="text-body-sm text-on-surface">$300.00</span>
+</div>
+<div class="flex justify-between">
+<span class="text-body-sm text-on-surface-variant">Employer (12%)</span>
+<span class="text-body-sm text-on-surface">$300.00</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6">
+<h4 class="font-label-mono text-on-surface-variant text-[10px] uppercase tracking-widest mb-4">Tax Deductions</h4>
+<div class="space-y-3">
+<div class="flex justify-between">
+<span class="text-body-sm text-on-surface-variant">Professional Tax</span>
+<span class="text-body-sm text-error">$20.00</span>
+</div>
+<div class="flex justify-between">
+<span class="text-body-sm text-on-surface-variant">Income Tax (Est.)</span>
+<span class="text-body-sm text-error">$450.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Private Info Section -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-8">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-md text-title-sm">Private Information</h3>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-primary/10 rounded-full transition-all">edit</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12">
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Date of Birth</p>
+<p class="font-body-base text-on-surface">May 14, 1992</p>
+</div>
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Nationality</p>
+<p class="font-body-base text-on-surface">American / Spanish</p>
+</div>
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Gender</p>
+<p class="font-body-base text-on-surface">Female</p>
+</div>
+<div class="space-y-1 md:col-span-2">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Address</p>
+<p class="font-body-base text-on-surface">452 Silver Maple Way, San Francisco, CA 94103</p>
+</div>
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Marital Status</p>
+<p class="font-body-base text-on-surface">Single</p>
+</div>
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Personal Email</p>
+<p class="font-body-base text-on-surface">elena_r_personal@gmail.com</p>
+</div>
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Date of Joining</p>
+<p class="font-body-base text-on-surface">January 10, 2021</p>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-outline-variant/30">
+<h4 class="font-label-mono text-on-surface-variant text-[10px] uppercase tracking-widest mb-6">Bank Details</h4>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12">
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Bank Name</p>
+<p class="font-body-base text-on-surface">Chase Manhattan</p>
+</div>
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Account Number</p>
+<p class="font-body-base text-on-surface">**** **** 8291</p>
+</div>
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">IFSC / Routing</p>
+<p class="font-body-base text-on-surface">CHASUS33</p>
+</div>
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">PAN / Tax ID</p>
+<p class="font-body-base text-on-surface">BBPPR1234K</p>
+</div>
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">UAN / SSN</p>
+<p class="font-body-base text-on-surface">1009 2837 1122</p>
+</div>
+<div class="space-y-1">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Emp Code</p>
+<p class="font-body-base text-on-surface">EMP-2021-089</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar / Right Content -->
+<div class="lg:w-80 flex flex-col gap-6">
+<!-- About Section -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 group">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-title-sm">About</h3>
+<span class="material-symbols-outlined text-primary text-[20px] opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">edit</span>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">
+                        Passionate UI Designer with 8+ years of experience in creating digital products that bridge the gap between user needs and business goals.
+                    </p>
+</div>
+<!-- Skills -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 group">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-title-sm">Skills</h3>
+<span class="material-symbols-outlined text-primary text-[20px] opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">edit</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-label-mono font-label-mono text-on-surface">Figma</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-label-mono font-label-mono text-on-surface">Design Ops</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-label-mono font-label-mono text-on-surface">React UI</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-label-mono font-label-mono text-on-surface">A/B Testing</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-label-mono font-label-mono text-on-surface">Prototyping</span>
+</div>
+</div>
+<!-- Interests -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 group">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-title-sm">Hobbies &amp; Interests</h3>
+<span class="material-symbols-outlined text-primary text-[20px] opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">edit</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full text-label-mono font-label-mono text-on-surface">
+<span class="material-symbols-outlined text-[16px]">landscape</span> Hiking
+                        </span>
+<span class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full text-label-mono font-label-mono text-on-surface">
+<span class="material-symbols-outlined text-[16px]">menu_book</span> Sci-Fi
+                        </span>
+<span class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full text-label-mono font-label-mono text-on-surface">
+<span class="material-symbols-outlined text-[16px]">camera</span> Photography
+                        </span>
+</div>
+</div>
+<!-- What I love -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-6 group">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-title-sm text-primary">Job Love</h3>
+<span class="material-symbols-outlined text-primary text-[20px] opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">edit</span>
+</div>
+<p class="text-body-sm text-on-primary-fixed-variant italic">
+                        "I love how we prioritize design-thinking at every stage. It’s rare to find an environment that values aesthetic as much as function."
+                    </p>
+</div>
+<!-- Certifications -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 group">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-title-sm">Certifications</h3>
+<span class="material-symbols-outlined text-primary text-[20px] opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">edit</span>
+</div>
+<div class="space-y-4">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-tertiary">verified</span>
+<div>
+<p class="text-body-sm font-semibold text-on-surface">Google UX Professional</p>
+<p class="text-label-mono font-label-mono text-on-surface-variant text-[10px]">Credential #892-01</p>
+</div>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-tertiary">verified</span>
+<div>
+<p class="text-body-sm font-semibold text-on-surface">Advanced Figma Mastery</p>
+<p class="text-label-mono font-label-mono text-on-surface-variant text-[10px]">Credential #FIG-8821</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

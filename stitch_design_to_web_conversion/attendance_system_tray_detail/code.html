@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HR Core - Attendance System Tray</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#8392a9",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "outline": "#988d9f",
+                        "on-surface-variant": "#cfc2d6",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-container": "#201f22",
+                        "on-background": "#e5e1e4",
+                        "on-surface": "#e5e1e4",
+                        "on-secondary": "#303030",
+                        "primary-container": "#b76dff",
+                        "error-container": "#93000a",
+                        "on-primary-container": "#400071",
+                        "surface-container-low": "#1c1b1d",
+                        "secondary-container": "#474746",
+                        "surface-container-lowest": "#0e0e10",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#ddb7ff",
+                        "outline-variant": "#4d4354",
+                        "tertiary-fixed": "#d5e3fd",
+                        "on-error-container": "#ffdad6",
+                        "background": "#131315",
+                        "on-primary-fixed": "#2c0051",
+                        "on-primary": "#490080",
+                        "inverse-on-surface": "#313032",
+                        "surface-variant": "#353437",
+                        "surface-bright": "#39393b",
+                        "on-error": "#690005",
+                        "inverse-primary": "#842bd2",
+                        "surface": "#131315",
+                        "secondary": "#c8c6c5",
+                        "primary": "#ddb7ff",
+                        "on-primary-fixed-variant": "#6900b3",
+                        "on-tertiary": "#233144",
+                        "surface-container-high": "#2a2a2c",
+                        "inverse-surface": "#e5e1e4",
+                        "surface-container-highest": "#353437",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "surface-tint": "#ddb7ff",
+                        "primary-fixed": "#f0dbff",
+                        "on-tertiary-container": "#1c2a3d",
+                        "on-secondary-fixed": "#1b1b1c",
+                        "surface-dim": "#131315",
+                        "tertiary": "#b9c7e0",
+                        "on-secondary-container": "#b7b5b4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "2rem",
+                        "stack-sm": "0.5rem",
+                        "gutter": "1.5rem",
+                        "stack-md": "1rem",
+                        "margin-mobile": "1rem",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "title-sm": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-mono": ["Geist Mono"],
+                        "headline-md": ["Manrope"],
+                        "display-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "title-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-base": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-mono": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .blur-context {
+            filter: blur(8px) brightness(0.4);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base overflow-hidden">
+<!-- TopNavBar Component -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter py-2 h-16 border-b border-outline-variant bg-surface-container/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-title-sm font-headline-md font-bold text-primary">HR Core</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-on-surface-variant font-body-base hover:text-on-surface transition-colors duration-200" href="#">Employees</a>
+<a class="text-primary border-b-2 border-primary font-bold pb-1 transition-colors duration-200" href="#">Attendance</a>
+<a class="text-on-surface-variant font-body-base hover:text-on-surface transition-colors duration-200" href="#">Time Off</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex bg-surface-variant rounded-full px-4 py-1.5 items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48" placeholder="Search..." type="text"/>
+</div>
+<button class="p-2 hover:bg-white/5 rounded-full transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 hover:bg-white/5 rounded-full transition-colors"><span class="material-symbols-outlined">help</span></button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Administrator Profile Avatar" data-alt="A professional headshot of a corporate administrator in a dark studio setting. The lighting is moody and dramatic with soft purple rim light highlighting the silhouette. The style is high-end corporate minimalism with deep shadows and sharp focus on facial features, evoking reliability and modern authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA01WRukq8AEQnh1A_DtYSlpX2Kp5MH3LUaT9oXZc79C-nhhQrWJ-K-2d7xDXhsjT8Q7-i-3_gVKpgB0TKXBZphyEQ63X6oWcQxIyotx4EArNR054JC2061QN7xOyWaJKMSODmv4U27wqOWa0WpUbF9u_s3XakegF15fMTE9P0HKboLm8zpjJ2tELGOe7hml9nm7DOLZ0KSzlu_xXOEW9Oing7v7RYGRl-2NCOIMCZT6SiKDH9ZTilGZI6D4fkn5HDVg6jf1rAV3w"/>
+</div>
+</div>
+</header>
+<!-- Main Content (Blurred Context) -->
+<main class="pt-24 px-gutter blur-context">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="text-display-lg font-headline-md mb-2">Employee Directory</h1>
+<p class="text-on-surface-variant">Manage your global workforce and status.</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined">person_add</span>
+                Add Employee
+            </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Mock Cards for Context -->
+<div class="bg-surface-container border border-outline-variant p-6 rounded-xl flex flex-col items-center gap-4">
+<div class="relative">
+<img class="w-24 h-24 rounded-full border-2 border-outline-variant" data-alt="A detailed portrait of a female HR executive looking confident, set against a dark, minimalist office background. The color palette consists of deep blacks and subtle purples, lit by soft, diffused corporate lighting. The aesthetic is clean, professional, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeus924fdBCc98XBw7r_-e1fXtMuxyk4pCw2Box-6QamcBCg0rdrJPWId0B88wL9Z0M_-uTz4zJzb7ai4eVpjeCtgs-Zn7bbGguUtZaxXUQ57SHtAb-WZlevh7UfYk1Ztr7LVXg-UQToIhZyB11YDMb4sTKHMf0fkgWoD2tdNit9Rw_zip_nxYR7ZgrK6tdWvScqHVJdsk7wr7aTu-_GwzM5DZ03EGnTtpLSkNC46I3VHC5V_Ce-YfXfnIqUmjkFz2q6hVrcn45g"/>
+<div class="absolute top-1 right-1 w-4 h-4 bg-green-500 border-2 border-surface-container rounded-full"></div>
+</div>
+<div class="text-center">
+<h3 class="font-headline-md text-on-surface">Sarah Jenkins</h3>
+<p class="text-label-mono text-on-surface-variant">Senior Lead Designer</p>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-6 rounded-xl flex flex-col items-center gap-4">
+<div class="relative">
+<img class="w-24 h-24 rounded-full border-2 border-outline-variant" data-alt="A professional male developer portrait in a sleek, dark-themed corporate setting. High-contrast lighting with purple color grading on the edges. The environment is minimalist and high-tech, conveying a sense of expertise and modern efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEOH3BimgyVC3qq12iyyyKlZgs6uEz3NxmVC0zrpgITW6BaZ1bOJL1fkQ8AlBiYBB9aLuneUk0h3BeZaAzFJdUCqgVx169gvbLCMlzmREUDpzoyUeKl5d1i86H1D1SSXifSnVOBDGOKwYz97APEKUkeFwsgLaErbBiTIyWW4frdlfFrroGS41bNlEIgZ3DAqk6XmmhLc8_KEyw1hcWM_dCv7FUydHDsJ-cXn3rpkxTvgm99wXOdJMA_Kf57ZsYOVTDpE4tBxgrYg"/>
+<div class="absolute top-1 right-1 w-4 h-4 bg-red-500 border-2 border-surface-container rounded-full"></div>
+</div>
+<div class="text-center">
+<h3 class="font-headline-md text-on-surface">Marcus Thorne</h3>
+<p class="text-label-mono text-on-surface-variant">Backend Engineer</p>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-6 rounded-xl flex flex-col items-center gap-4 opacity-50">
+<div class="relative">
+<img class="w-24 h-24 rounded-full border-2 border-outline-variant" data-alt="A sharp, modern headshot of a business analyst in a corporate office during blue hour. The image features deep shadows, pristine white accents, and a cinematic purple glow from background monitors. The style is high-performance minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKUhBolnqzrdgN87YRp1aFVyJTCvYCg5IY_oMLXH-1-hZ4ARP0ZNB-UN_sfd8smjuxTPvf6YWV5brFDzr8ubWuFj2cHqvcAzJYr_QGWhGoTWtbkCN_UOIin3C3gney-RCFnTsEnVOXF8_vurrer6R5JKheovK7gkff81QwuQbaoMDyG9IP7l2BEDG_SNmZVUcfPJVqbTqI8cxvZejeIoqYsKjh0V1Pn12F-jfb1gASy1TzlnrJjLOSMSSiE2V_Pp9IXSm4UF76ZQ"/>
+<div class="absolute top-1 right-1 w-4 h-4 bg-gray-500 border-2 border-surface-container rounded-full"></div>
+</div>
+<div class="text-center">
+<h3 class="font-headline-md text-on-surface">Elena Rodriguez</h3>
+<p class="text-label-mono text-on-surface-variant">Product Manager</p>
+</div>
+</div>
+</div>
+</main>
+<!-- SideNavBar (System Tray - Expanded State) -->
+<aside class="fixed right-0 top-0 h-full w-[340px] bg-surface-container-low border-l border-outline-variant shadow-lg z-[60] flex flex-col pt-16">
+<!-- Tray Header -->
+<div class="p-6 border-b border-outline-variant">
+<div class="flex justify-between items-start mb-1">
+<div>
+<h2 class="text-primary font-headline-md text-headline-md">System Tray</h2>
+<p class="text-label-mono text-on-surface-variant uppercase">Shift: 08:30 - 17:30</p>
+</div>
+<span class="material-symbols-outlined text-primary cursor-pointer">close</span>
+</div>
+<div class="mt-4 bg-surface-container-highest/30 p-3 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="font-label-mono text-xl tracking-wider text-on-surface">09:14:42 AM</span>
+</div>
+</div>
+<!-- Status Indicator -->
+<div class="p-6">
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-5 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-green-500"></div>
+<div class="flex items-center gap-3 mb-1">
+<span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span>
+<span class="text-label-mono text-on-surface-variant font-bold uppercase">Current Status</span>
+</div>
+<p class="text-title-sm text-on-surface mb-4">Currently: Checked In</p>
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold mb-1">Active Timer</p>
+<p class="text-headline-md font-label-mono text-primary">00:12:45</p>
+</div>
+<span class="material-symbols-outlined text-primary/40 text-4xl" data-weight="fill">analytics</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons Section -->
+<div class="px-6 flex flex-col gap-4">
+<div class="flex flex-col gap-2">
+<p class="text-label-mono text-on-surface-variant mb-1">Shift Actions</p>
+<!-- Check Out Button (Active State) -->
+<button class="w-full bg-primary-container text-on-primary-container py-4 rounded-xl flex items-center justify-center gap-3 font-bold hover:opacity-90 transition-all active:scale-95 shadow-md">
+<span class="material-symbols-outlined">logout</span>
+                    Check Out
+                </button>
+<!-- Check In (Disabled/Inactive) -->
+<button class="w-full bg-surface-variant/20 text-on-surface-variant border border-outline-variant/30 py-4 rounded-xl flex items-center justify-center gap-3 font-bold opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined">login</span>
+                    Check In
+                </button>
+</div>
+</div>
+<!-- Recent Activity -->
+<div class="mt-8 px-6 flex-grow overflow-y-auto">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-label-mono font-bold text-on-surface uppercase">Recent Activity</h3>
+<span class="text-[10px] text-primary hover:underline cursor-pointer">View All</span>
+</div>
+<div class="space-y-3">
+<!-- Log Entry -->
+<div class="flex items-start gap-3 p-3 rounded-lg hover:bg-surface-variant transition-colors group">
+<div class="mt-1">
+<span class="material-symbols-outlined text-green-500 text-[18px]">check_circle</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center">
+<p class="text-body-sm font-medium text-on-surface">Checked In</p>
+<p class="text-[10px] font-label-mono text-on-surface-variant">TODAY</p>
+</div>
+<p class="text-[11px] text-on-surface-variant">Oct 24 - 09:02 AM</p>
+</div>
+</div>
+<!-- Log Entry -->
+<div class="flex items-start gap-3 p-3 rounded-lg hover:bg-surface-variant transition-colors group">
+<div class="mt-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">logout</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center">
+<p class="text-body-sm font-medium text-on-surface">Checked Out</p>
+<p class="text-[10px] font-label-mono text-on-surface-variant">YESTERDAY</p>
+</div>
+<p class="text-[11px] text-on-surface-variant">Oct 23 - 05:34 PM</p>
+</div>
+</div>
+<!-- Log Entry -->
+<div class="flex items-start gap-3 p-3 rounded-lg hover:bg-surface-variant transition-colors group">
+<div class="mt-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">login</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center">
+<p class="text-body-sm font-medium text-on-surface">Checked In</p>
+<p class="text-[10px] font-label-mono text-on-surface-variant">YESTERDAY</p>
+</div>
+<p class="text-[11px] text-on-surface-variant">Oct 23 - 08:29 AM</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer CTA -->
+<div class="p-6 mt-auto">
+<button class="w-full bg-surface-variant text-on-surface py-3 rounded-lg font-label-mono text-[11px] border border-outline-variant hover:bg-primary/10 transition-colors uppercase tracking-widest">
+                Request Adjustment
+            </button>
+</div>
+</aside>
+<!-- Overlay for blur context click-away -->
+<div class="fixed inset-0 bg-black/40 z-50 backdrop-blur-[2px]"></div>
+</body></html>
